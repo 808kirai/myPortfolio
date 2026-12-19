@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
     <title>NeuSE | Rooney James</title>
-    <meta name="description" content="Finds people in thermal drone footage on the device itself, and sends sightings to a command center whenever a link is up.">
+    <meta name="description" content="Offline search and rescue. Finds people in thermal drone footage on edge hardware, with no network.">
     <meta name="author" content="Rooney James">
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
 
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://kirai-portfolio.vercel.app/neuse">
+    <meta property="og:url" content="https://runie67.vercel.app/neuse">
     <meta property="og:title" content="NeuSE | Rooney James">
-    <meta property="og:description" content="Finds people in thermal drone footage on the device itself, and sends sightings to a command center whenever a link is up.">
-    <link rel="canonical" href="https://kirai-portfolio.vercel.app/neuse">
+    <meta property="og:description" content="Offline search and rescue. Finds people in thermal drone footage on edge hardware, with no network.">
+    <link rel="canonical" href="https://runie67.vercel.app/neuse">
     <meta name="twitter:card" content="summary">
 
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,Segoe UI,sans-serif' font-size='30' font-weight='700' fill='%23fefefe'%3ERJ%3C/text%3E%3C/svg%3E">
@@ -32,6 +32,9 @@
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="projects.css">
+    <link rel="stylesheet" href="projects.css">
+    <link rel="stylesheet" href="projects.css">
 </head>
 <body>
 
@@ -83,43 +86,32 @@
         <a href="projects.html" class="back-link"><i class="ph ph-arrow-left" aria-hidden="true"></i> <span data-i18n="backProjects">Back to Projects</span></a>
         <header class="page-head">
             <p class="caps" data-i18n="caseStudy">Case study</p>
-            <h1 class="page-title page-title--case">NeuSE: Offline Search and Rescue on Thermal Footage</h1>
-            <div class="cs-links"><a class="caps-link" href="https://github.com/808kirai/NeuSE" target="_blank" rel="noopener noreferrer"><span data-i18n="viewCode">View code</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></div>
+            <h1 class="page-title page-title--case">NeuSE</h1>
+            <p class="page-sub">Offline search and rescue. Finds people in thermal drone footage on edge hardware, with no network.</p>
+            <div class="pcap-links"><a class="pbtn" href="https://github.com/808kirai/NeuSE" target="_blank" rel="noopener noreferrer"><i class="ph ph-github-logo" aria-hidden="true"></i> <span>GitHub</span></a></div>
         </header>
 
-        <figure class="cs-hero"><img src="assets/projects/neuse/command-center.webp" alt="NeuSE"></figure>
+        <figure class="cs-window"><div class="pwin-frame"><div class="pwin-bar" aria-hidden="true"><span class="pwin-dots"><i></i><i></i><i></i></span><span class="pwin-url">NeuSE command center</span></div><div class="pwin-body"><img src="assets/projects/neuse/command-center.webp" alt="NeuSE command center: field units, alerts and sightings on a map" width="1600" height="1000" loading="lazy" draggable="false"></div></div></figure>
 
-        <dl class="cs-facts"><div><dt>Status</dt><dd>Early prototype · Huawei ICT Competition 2026–27, Innovation Track</dd></div><div><dt>Built with</dt><dd><ul class="techs"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" loading="lazy"><span>Python</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/opencv/opencv-original.svg" alt="" loading="lazy"><span>OpenCV</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/numpy/numpy-original.svg" alt="" loading="lazy"><span>NumPy</span></li><li><img src="assets/logos/mindspore.png" alt="" loading="lazy"><span>MindSpore</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/sqlite/sqlite-original.svg" alt="" loading="lazy"><span>SQLite</span></li><li><img class="logo-mono" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/flask/flask-original.svg" alt="" loading="lazy"><span>Flask</span></li><li><i class="logo" style="--src: url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/leaflet.svg); --c: #199900" aria-hidden="true"></i><span>Leaflet</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytest/pytest-original.svg" alt="" loading="lazy"><span>pytest</span></li></ul></dd></div><div><dt>Data</dt><dd>Scored on the HIT-UAV thermal drone dataset</dd></div></dl>
-
-        <section class="cs-section">
-            <h2 class="cs-h">Overview</h2>
-            <p class="cs-p">Neural Sentinel Edge helps rescue teams find survivors in thermal camera footage, even where there is no network. Each field unit runs detection on the spot and sends its results to a command center whenever a connection is available.</p>
-        </section>
+        <dl class="cs-facts"><div><dt>Outcome</dt><dd>160 KB person detector, trained in about 3 minutes on a laptop CPU</dd></div><div><dt>Status</dt><dd>Early prototype · Huawei ICT Competition 2026–27, Innovation Track</dd></div><div><dt>Built with</dt><dd><ul class="techs"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" loading="lazy"><span>Python</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/opencv/opencv-original.svg" alt="" loading="lazy"><span>OpenCV</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/numpy/numpy-original.svg" alt="" loading="lazy"><span>NumPy</span></li><li><img src="assets/logos/mindspore.png" alt="" loading="lazy"><span>MindSpore</span></li><li><img class="logo-mono" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/flask/flask-original.svg" alt="" loading="lazy"><span>Flask</span></li><li><i class="logo" style="--src: url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/leaflet.svg); --c: #199900" aria-hidden="true"></i><span>Leaflet</span></li></ul></dd></div></dl>
 
         <section class="cs-section">
-            <h2 class="cs-h">Project goal</h2>
-            <p class="cs-p">After earthquakes and floods, or in remote areas, the network is often the first thing to go, and AI tools that depend on the cloud stop working just when rescuers need them. NeuSE keeps detection on the device.</p>
+            <h2 class="cs-h">The problem</h2>
+            <p class="cs-p">After earthquakes and floods the network often goes first, and cloud AI stops working just when rescuers need it.</p>
         </section>
 
         <section class="cs-section">
             <h2 class="cs-h">What it does</h2>
-            <ul class="cs-list"><li>Person detection on thermal drone footage on an ordinary CPU, with a confidence calibrated to mean what it says.</li><li>Store and forward: detections queue on the unit and go to the command center whenever a link is up, with nothing lost or doubled when it drops.</li><li>A command center map with every unit, whether it is online and still searching, its backlog, and the ground each camera has already covered.</li><li>Alerts when an area gets several strong sightings, and plain-language situation reports for coordinators.</li><li>Safe handling of missing, empty, 16-bit, float and odd-shaped frames, and separate tokens for coordinators and each unit.</li></ul>
+            <ul class="cs-list"><li>Finds people in thermal drone footage on an ordinary CPU, with no network.</li><li>Queues sightings on the unit and sends them when a link is up, with nothing lost or doubled.</li><li>Maps every unit and the ground each camera has searched, so coordinators see where nobody has looked.</li><li>Alerts coordinators when an area gets several strong sightings.</li></ul>
+            <p class="cs-p cs-next">Next: a MindYOLO detector on an Orange Pi AIpro with its Ascend NPU.</p>
         </section>
 
         <section class="cs-section">
-            <h2 class="cs-h">Key screens</h2>
-            <div class="cs-gallery"><figure class="cs-shot"><button type="button" class="cs-zoom" data-full="assets/projects/neuse/command-center.webp" data-alt="The command center: units, alerts and sightings over Nairobi" aria-label="Enlarge: The command center: units, alerts and sightings over Nairobi"><img src="assets/projects/neuse/command-center.webp" alt="The command center: units, alerts and sightings over Nairobi" loading="lazy"></button><figcaption>The command center: units, alerts and sightings over Nairobi</figcaption></figure><figure class="cs-shot"><button type="button" class="cs-zoom" data-full="assets/projects/neuse/before-after.webp" data-alt="The first warm-spot method beside the person check on the same frame" aria-label="Enlarge: The first warm-spot method beside the person check on the same frame"><img src="assets/projects/neuse/before-after.webp" alt="The first warm-spot method beside the person check on the same frame" loading="lazy"></button><figcaption>The first warm-spot method beside the person check on the same frame</figcaption></figure></div>
+            <h2 class="cs-h">Screens</h2>
+            <div class="cs-gallery cs-gallery--one"><figure class="cs-shot"><button type="button" class="cs-zoom" data-full="assets/projects/neuse/before-after.webp" data-alt="The first warm-spot method beside the person check, on the same frame" aria-label="Enlarge: The first warm-spot method beside the person check, on the same frame"><img src="assets/projects/neuse/before-after.webp" alt="The first warm-spot method beside the person check, on the same frame" loading="lazy"></button><figcaption>The first warm-spot method beside the person check, on the same frame</figcaption></figure></div>
         </section>
 
-        <section class="cs-section">
-            <h2 class="cs-h">How it's built</h2>
-            <ul class="cs-list"><li>Find small warm spots by comparing each pixel with the area around it, so sunlit ground stays dark.</li><li>Score each spot with a tiny neural network in plain NumPy that looks at its edges, shape and warmth, then fit a person-sized box.</li><li>Trained on HIT-UAV images in about 3 minutes on a laptop CPU. The weights are 160 KB, and hits scored 0.9 or more were people 92% of the time.</li><li>A second detector, a small CNN trained with MindSpore and exported to MindIR, runs on the unit with NumPy for comparison.</li></ul>
-        </section>
-
-        <section class="cs-section">
-            <h2 class="cs-h">Where it stands</h2>
-            <p class="cs-p">Next is a MindYOLO person detector trained on Huawei Cloud ModelArts, running on an Orange Pi AIpro with its Ascend NPU.</p>
-        </section>
+        <a class="cs-up-next" href="rahah.html"><span class="caps">Next project</span><span class="cs-up-name">Rahah <i class="ph ph-arrow-right" aria-hidden="true"></i></span><span class="cs-up-kind">AI study platform</span></a>
 
         <section class="cta" aria-labelledby="cta-title">
             <h2 id="cta-title" class="section-title" data-i18n="ctaTitle">Have an idea? Let's talk.</h2>
@@ -140,7 +132,7 @@
 
     <footer class="footer">
         <div class="footer-inner">
-            <p class="footer-line"><span>Rooney James</span> <span class="footer-sep" aria-hidden="true">/</span> <span data-i18n="footRole">Software Engineer</span> <span class="footer-sep" aria-hidden="true">/</span> <span data-i18n="footPlace">Nairobi, KE</span></p>
+            <p class="footer-line"><span>Rooney James</span> <span class="footer-sep" aria-hidden="true">/</span> <span data-i18n="footRole">Software Engineer</span></p>
             <a href="#top" class="footer-top"><span data-i18n="backTop">Back to top</span> <i class="ph ph-arrow-up" aria-hidden="true"></i></a>
         </div>
     </footer>

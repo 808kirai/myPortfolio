@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+    <title>sync | Rooney James</title>
+    <meta name="description" content="AI agent. Keeps my resume, profile README and portfolio in line with what my repos contain.">
+    <meta name="author" content="Rooney James">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://runie67.vercel.app/sync">
+    <meta property="og:title" content="sync | Rooney James">
+    <meta property="og:description" content="AI agent. Keeps my resume, profile README and portfolio in line with what my repos contain.">
+    <link rel="canonical" href="https://runie67.vercel.app/sync">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,Segoe UI,sans-serif' font-size='30' font-weight='700' fill='%23fefefe'%3ERJ%3C/text%3E%3C/svg%3E">
+
+    <script>
+        (function () {
+            var theme;
+            try { theme = localStorage.getItem('portfolio-theme'); } catch (e) {}
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="projects.css">
+    <link rel="stylesheet" href="projects.css">
+    <link rel="stylesheet" href="projects.css">
+</head>
+<body>
+
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo" aria-label="Rooney James, home">RJ</a>
+            <nav class="nav-links" aria-label="Pages">
+                <a href="projects.html" data-i18n="navWork">Work</a>
+                <a href="experience.html" data-i18n="navExp">Experience</a>
+                <a href="highlights.html" data-i18n="navHigh">Milestones</a>
+                <a href="community.html" data-i18n="navComm">Community</a>
+            </nav>
+            <span class="nav-divider" aria-hidden="true"></span>
+            <div class="nav-tools">
+                <label class="lang">
+                    <i class="ph ph-globe-simple" aria-hidden="true"></i>
+                    <select id="lang-select" aria-label="Language">
+                        <option value="en">EN</option>
+                        <option value="sw">SW</option>
+                        <option value="zh">中文</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="es">ES</option>
+                        <option value="fr">FR</option>
+                        <option value="ar">عربي</option>
+                    </select>
+                </label>
+                <button id="theme-toggle" type="button" class="icon-btn" aria-label="Switch theme">
+                    <i class="ph ph-moon theme-moon" aria-hidden="true"></i>
+                    <i class="ph ph-sun theme-sun" aria-hidden="true"></i>
+                </button>
+                <button id="menu-toggle" type="button" class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+                    <i class="ph ph-list" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+        <nav id="menu" class="menu" aria-label="Pages" hidden>
+            <a href="index.html" data-i18n="navHome">Home</a>
+            <a href="projects.html" data-i18n="navWork">Work</a>
+            <a href="experience.html" data-i18n="navExp">Experience</a>
+            <a href="highlights.html" data-i18n="navHigh">Milestones</a>
+            <a href="community.html" data-i18n="navComm">Community</a>
+            <a href="certifications.html" data-i18n="navCerts">Certificates</a>
+            <a href="tech-stack.html" data-i18n="navStack">Toolkit</a>
+        </nav>
+    </header>
+
+    <main id="top" class="page page--sub">
+
+        <a href="projects.html" class="back-link"><i class="ph ph-arrow-left" aria-hidden="true"></i> <span data-i18n="backProjects">Back to Projects</span></a>
+        <header class="page-head">
+            <p class="caps" data-i18n="caseStudy">Case study</p>
+            <h1 class="page-title page-title--case">sync</h1>
+            <p class="page-sub">AI agent. Keeps my resume, profile README and portfolio in line with what my repos contain.</p>
+            <div class="pcap-links"><a class="pbtn" href="https://github.com/808kirai/sync" target="_blank" rel="noopener noreferrer"><i class="ph ph-github-logo" aria-hidden="true"></i> <span>GitHub</span></a></div>
+        </header>
+
+        <figure class="cs-window"><div class="pwin-frame pwin-frame--term"><div class="pwin-bar" aria-hidden="true"><span class="pwin-dots"><i></i><i></i><i></i></span><span class="pwin-url">sync — agent.py</span></div><div class="pwin-body pwin-body--term"><div class="term" aria-hidden="true">
+<p><span class="t-dim">$</span> python agent.py</p>
+<p><span class="t-dim">›</span> measure_repos</p>
+<p><span class="t-dim">›</span> read resume.md, README.md, portfolio</p>
+<p><span class="t-dim">›</span> out/report.md <span class="t-dim">claimed vs measured</span></p>
+<p><span class="t-ok">✓</span> patches ready</p>
+<p><span class="t-ask">?</span> apply to resume.md <span class="t-dim">[y/N]</span><span class="t-caret"></span></p>
+</div></div></div></figure>
+
+        <dl class="cs-facts"><div><dt>Outcome</dt><dd>Checks every number and claim against the repos; nothing lands without my approval</dd></div><div><dt>Status</dt><dd>Working · runs on its own loop or on Claude Managed Agents</dd></div><div><dt>Built with</dt><dd><ul class="techs"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" loading="lazy"><span>Python</span></li><li><i class="logo" style="--src: url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/claude.svg); --c: #d97757" aria-hidden="true"></i><span>Claude API</span></li><li><i class="logo" style="--src: url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/claude.svg); --c: #d97757" aria-hidden="true"></i><span>Claude Managed Agents</span></li><li><img class="logo-mono" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt="" loading="lazy"><span>GitHub CLI</span></li></ul></dd></div></dl>
+
+        <section class="cs-section">
+            <h2 class="cs-h">The problem</h2>
+            <p class="cs-p">Resumes and portfolios drift. Numbers go stale as the code changes.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2 class="cs-h">What it does</h2>
+            <ul class="cs-list"><li>Works on fresh clones, so the real repos stay untouched.</li><li>Measures the repos in code, so counts come out the same every run.</li><li>Reports every claim: the claimed value, the measured value and the commit.</li><li>Turns fixes into patches and applies only the ones I approve. Nothing is pushed.</li></ul>
+        </section>
+
+        <a class="cs-up-next" href="greenlight.html"><span class="caps">Next project</span><span class="cs-up-name">greenlight <i class="ph ph-arrow-right" aria-hidden="true"></i></span><span class="cs-up-kind">AI agent on NVIDIA Nemotron</span></a>
+
+        <section class="cta" aria-labelledby="cta-title">
+            <h2 id="cta-title" class="section-title" data-i18n="ctaTitle">Have an idea? Let's talk.</h2>
+            <ul class="contact-cards contact-cards--row">
+                <li><a class="contact-card" href="mailto:runiejames@gmail.com"><span class="contact-icon"><i class="ph ph-envelope-simple" aria-hidden="true"></i></span><span><span class="caps" data-i18n="email">Email</span><span class="contact-value">runiejames@gmail.com</span></span><i class="ph ph-caret-right contact-arrow" aria-hidden="true"></i></a></li>
+                <li><a class="contact-card" href="https://wa.me/254740060124?text=Hi%20Rooney" target="_blank" rel="noopener noreferrer"><span class="contact-icon"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i></span><span><span class="caps">WhatsApp</span><span class="contact-value" dir="ltr">+254 740 060 124</span></span><i class="ph ph-caret-right contact-arrow" aria-hidden="true"></i></a></li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <p class="footer-line"><span>Rooney James</span> <span class="footer-sep" aria-hidden="true">/</span> <span data-i18n="footRole">Software Engineer</span></p>
+            <a href="#top" class="footer-top"><span data-i18n="backTop">Back to top</span> <i class="ph ph-arrow-up" aria-hidden="true"></i></a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
