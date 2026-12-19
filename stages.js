@@ -176,7 +176,7 @@
     }
 
     // ----------------------------------------------------------------------
-    // The four stories
+    // The stories
     // ----------------------------------------------------------------------
 
     const DEMOS = {
@@ -334,6 +334,45 @@
                     on(ring);
                     on(count);
                     await wait(1800);
+                }
+            };
+        },
+
+        // Docket's public page, its five steps lighting up in turn
+        docket(stage) {
+            const steps = [...stage.querySelectorAll('[data-step]')];
+            return {
+                reset() {
+                    steps.forEach(step => { on(step, false); flag(step, 'now', false); });
+                },
+                async play(wait) {
+                    await wait(700);
+                    for (const [i, step] of steps.entries()) {
+                        if (i) flag(steps[i - 1], 'now', false);
+                        on(step);
+                        flag(step, 'now');
+                        await wait(900);
+                    }
+                    flag(steps[steps.length - 1], 'now', false);
+                    await wait(1200);
+                }
+            };
+        },
+
+        // sync's terminal, one line of the run at a time, ending on the yes or no
+        sync(stage) {
+            const lines = [...stage.querySelectorAll('[data-line]')];
+            return {
+                reset() {
+                    lines.forEach(line => on(line, false));
+                },
+                async play(wait) {
+                    await wait(600);
+                    for (const [i, line] of lines.entries()) {
+                        on(line);
+                        await wait(i === 0 ? 900 : 650);
+                    }
+                    await wait(1400);
                 }
             };
         }
