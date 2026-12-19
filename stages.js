@@ -131,8 +131,7 @@
         const compact = box.dataset.cw && avail < Number(box.dataset.below || 560);
         const w = Number(compact ? box.dataset.cw : box.dataset.w);
         const h = Number(compact ? box.dataset.ch : box.dataset.h);
-        // grows with wide screens too, up to half again its design size
-        const s = Math.min(1.5, avail / w);
+        const s = Math.min(1, avail / w);
         stage.style.width = `${w}px`;
         stage.style.height = `${h}px`;
         stage.style.left = `${Math.max(0, (avail - w * s) / 2)}px`;
