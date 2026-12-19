@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+    <title>greenlight | Rooney James</title>
+    <meta name="description" content="AI agent on NVIDIA Nemotron. Built to fix broken dependency-upgrade PRs: it reads the failing tests and the library changelog, writes a patch and opens a PR once tests pass.">
+    <meta name="author" content="Rooney James">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://runie67.vercel.app/greenlight">
+    <meta property="og:title" content="greenlight | Rooney James">
+    <meta property="og:description" content="AI agent on NVIDIA Nemotron. Built to fix broken dependency-upgrade PRs: it reads the failing tests and the library changelog, writes a patch and opens a PR once tests pass.">
+    <link rel="canonical" href="https://runie67.vercel.app/greenlight">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,Segoe UI,sans-serif' font-size='30' font-weight='700' fill='%23fefefe'%3ERJ%3C/text%3E%3C/svg%3E">
+
+    <script>
+        (function () {
+            var theme;
+            try { theme = localStorage.getItem('portfolio-theme'); } catch (e) {}
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="projects.css">
+    <link rel="stylesheet" href="projects.css">
+    <link rel="stylesheet" href="projects.css">
+</head>
+<body>
+
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo" aria-label="Rooney James, home">RJ</a>
+            <nav class="nav-links" aria-label="Pages">
+                <a href="projects.html" data-i18n="navWork">Work</a>
+                <a href="experience.html" data-i18n="navExp">Experience</a>
+                <a href="highlights.html" data-i18n="navHigh">Milestones</a>
+                <a href="community.html" data-i18n="navComm">Community</a>
+            </nav>
+            <span class="nav-divider" aria-hidden="true"></span>
+            <div class="nav-tools">
+                <label class="lang">
+                    <i class="ph ph-globe-simple" aria-hidden="true"></i>
+                    <select id="lang-select" aria-label="Language">
+                        <option value="en">EN</option>
+                        <option value="sw">SW</option>
+                        <option value="zh">中文</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="es">ES</option>
+                        <option value="fr">FR</option>
+                        <option value="ar">عربي</option>
+                    </select>
+                </label>
+                <button id="theme-toggle" type="button" class="icon-btn" aria-label="Switch theme">
+                    <i class="ph ph-moon theme-moon" aria-hidden="true"></i>
+                    <i class="ph ph-sun theme-sun" aria-hidden="true"></i>
+                </button>
+                <button id="menu-toggle" type="button" class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+                    <i class="ph ph-list" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+        <nav id="menu" class="menu" aria-label="Pages" hidden>
+            <a href="index.html" data-i18n="navHome">Home</a>
+            <a href="projects.html" data-i18n="navWork">Work</a>
+            <a href="experience.html" data-i18n="navExp">Experience</a>
+            <a href="highlights.html" data-i18n="navHigh">Milestones</a>
+            <a href="community.html" data-i18n="navComm">Community</a>
+            <a href="certifications.html" data-i18n="navCerts">Certificates</a>
+            <a href="tech-stack.html" data-i18n="navStack">Toolkit</a>
+        </nav>
+    </header>
+
+    <main id="top" class="page page--sub">
+
+        <a href="projects.html" class="back-link"><i class="ph ph-arrow-left" aria-hidden="true"></i> <span data-i18n="backProjects">Back to Projects</span></a>
+        <header class="page-head">
+            <p class="caps" data-i18n="caseStudy">Case study</p>
+            <h1 class="page-title page-title--case">greenlight</h1>
+            <p class="page-sub">AI agent on NVIDIA Nemotron. Built to fix broken dependency-upgrade PRs: it reads the failing tests and the library changelog, writes a patch and opens a PR once tests pass.</p>
+            <div class="pcap-links"><a class="pbtn" href="https://github.com/808kirai/greenlight" target="_blank" rel="noopener noreferrer"><i class="ph ph-github-logo" aria-hidden="true"></i> <span>GitHub</span></a></div>
+        </header>
+
+        <figure class="cs-window"><div class="pwin-frame pwin-frame--term"><div class="pwin-bar" aria-hidden="true"><span class="pwin-dots"><i></i><i></i><i></i></span><span class="pwin-url">greenlight — test_runner.py</span></div><div class="pwin-body pwin-body--term"><div class="term" aria-hidden="true">
+<p><span class="t-dim">$</span> python test_runner.py</p>
+<p><span class="t-dim">›</span> clone repo at upgrade branch</p>
+<p><span class="t-dim">›</span> venv, install requirements.txt</p>
+<p><span class="t-dim">›</span> pytest</p>
+<p><span class="t-bad">✗</span> failed <span class="t-dim">output captured</span></p>
+<p><span class="t-dim">›</span> clone removed</p>
+</div></div></div></figure>
+
+        <dl class="cs-facts"><div><dt>Outcome</dt><dd>Test runner built: clones a branch, installs it, runs pytest and reports back</dd></div><div><dt>Status</dt><dd>Runs on NVIDIA Nemotron or any OpenAI-compatible model</dd></div><div><dt>Built with</dt><dd><ul class="techs"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" loading="lazy"><span>Python</span></li><li><i class="logo" style="--src: url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/nvidia.svg); --c: #76b900" aria-hidden="true"></i><span>NVIDIA Nemotron</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytest/pytest-original.svg" alt="" loading="lazy"><span>pytest</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" loading="lazy"><span>Git</span></li></ul></dd></div></dl>
+
+        <section class="cs-section">
+            <h2 class="cs-h">The problem</h2>
+            <p class="cs-p">Dependency upgrades break tests, and someone has to dig through the changelog to find out why.</p>
+        </section>
+
+        <section class="cs-section">
+            <h2 class="cs-h">What it does</h2>
+            <ul class="cs-list"><li>Runs the upgrade branch in a clean clone: installs it, runs pytest, captures the output, deletes the clone.</li><li>Reads the failing tests and the upgrade diff.</li><li>Finds the breaking change in the library&#x27;s changelog.</li><li>Writes a patch, reruns the tests and opens a PR once they pass.</li></ul>
+        </section>
+
+        <a class="cs-up-next" href="amanihaven.html"><span class="caps">Next project</span><span class="cs-up-name">AmaniHaven <i class="ph ph-arrow-right" aria-hidden="true"></i></span><span class="cs-up-kind">Mental health support over SMS and USSD</span></a>
+
+        <section class="cta" aria-labelledby="cta-title">
+            <h2 id="cta-title" class="section-title" data-i18n="ctaTitle">Have an idea? Let's talk.</h2>
+            <ul class="contact-cards contact-cards--row">
+                <li><a class="contact-card" href="mailto:runiejames@gmail.com"><span class="contact-icon"><i class="ph ph-envelope-simple" aria-hidden="true"></i></span><span><span class="caps" data-i18n="email">Email</span><span class="contact-value">runiejames@gmail.com</span></span><i class="ph ph-caret-right contact-arrow" aria-hidden="true"></i></a></li>
+                <li><a class="contact-card" href="https://wa.me/254740060124?text=Hi%20Rooney" target="_blank" rel="noopener noreferrer"><span class="contact-icon"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i></span><span><span class="caps">WhatsApp</span><span class="contact-value" dir="ltr">+254 740 060 124</span></span><i class="ph ph-caret-right contact-arrow" aria-hidden="true"></i></a></li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <p class="footer-line"><span>Rooney James</span> <span class="footer-sep" aria-hidden="true">/</span> <span data-i18n="footRole">Software Engineer</span></p>
+            <a href="#top" class="footer-top"><span data-i18n="backTop">Back to top</span> <i class="ph ph-arrow-up" aria-hidden="true"></i></a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

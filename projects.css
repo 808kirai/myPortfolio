@@ -1,0 +1,630 @@
+/* ==========================================================================
+   Projects: a stack of small product windows, the front one captioned.
+   Loaded after style.css on projects.html and the case-study pages.
+   ========================================================================== */
+
+:root {
+    --p-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --p-spring: cubic-bezier(0.175, 0.885, 0.32, 1.1);
+    --p-shadow: 0 1px 2px rgba(17, 24, 39, 0.06), 0 18px 36px -22px rgba(17, 24, 39, 0.35);
+}
+
+:root[data-theme="dark"] {
+    --p-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 18px 36px -20px rgba(0, 0, 0, 0.9);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Entrance: fade up 10px, 60ms apart, once */
+@keyframes p-rise {
+    from { opacity: 0; transform: translateY(10px); }
+}
+
+.rise {
+    animation: p-rise 0.6s var(--p-ease) both;
+    animation-delay: calc(var(--d, 0) * 60ms);
+}
+
+/* ---------------------------------------------------------------- window */
+
+.pwin-frame {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    box-shadow: var(--p-shadow);
+}
+
+.pwin-bar {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: center;
+    flex: none;
+    height: 28px;
+    padding: 0 10px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+}
+
+.pwin-dots {
+    display: flex;
+    gap: 5px;
+}
+
+.pwin-dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line-strong);
+}
+
+.pwin-url {
+    justify-self: center;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 1px 10px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    line-height: 1.6;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.pwin-body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.pwin-body img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+/* Terminal windows (sync, greenlight) stay dark in both themes */
+.pwin-frame--term {
+    border-color: #262626;
+    background: #0f0f0f;
+}
+
+.pwin-frame--term .pwin-bar {
+    border-color: #1f1f1f;
+    background: #171717;
+}
+
+.pwin-frame--term .pwin-dots i {
+    background: #333;
+}
+
+.pwin-frame--term .pwin-url {
+    background: #0f0f0f;
+    color: #8f8f8f;
+}
+
+.pwin-body--term {
+    background: #0f0f0f;
+}
+
+.term {
+    display: grid;
+    align-content: start;
+    gap: 0.2em;
+    height: 100%;
+    padding: 6% 7%;
+    color: #e5e5e5;
+    font-family: var(--mono);
+    font-size: clamp(9.5px, 2.6vw, 13px);
+    line-height: 1.7;
+}
+
+.term p {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.t-dim { color: #8f8f8f; }
+.t-ok { color: #4ade80; }
+.t-bad { color: #f87171; }
+.t-ask { color: #4cb3f5; }
+
+.t-next {
+    margin-top: 0.6em;
+    padding-top: 0.6em;
+    border-top: 1px dashed #2e2e2e;
+}
+
+/* A still caret: no blinking */
+.t-caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.05em;
+    margin-inline-start: 4px;
+    vertical-align: -0.18em;
+    background: #e5e5e5;
+}
+
+/* ---------------------------------------------------------------- the stack */
+
+.pshow {
+    display: grid;
+    gap: 28px;
+}
+
+.pshow-stage {
+    min-width: 0;
+}
+
+/* Room above and to the right for the windows waiting behind */
+.pstack {
+    position: relative;
+    padding: 9% 16% 0 0;
+    border-radius: 14px;
+    outline: none;
+    cursor: pointer;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.pstack:focus-visible {
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+
+.pstack-inner {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 16 / 11;
+}
+
+:root[dir="rtl"] .pstack {
+    padding: 9% 0 0 16%;
+}
+
+:root[dir="rtl"] .pwin {
+    transform-origin: 0 0;
+}
+
+.pwin {
+    position: absolute;
+    inset: 0;
+    transform-origin: 100% 0;
+    transition: transform 0.42s var(--p-ease), opacity 0.3s var(--p-ease);
+    will-change: transform;
+}
+
+/* Before the script runs: a fanned pile, front first */
+.pwin:nth-child(2) { transform: translate(4.5%, -3.6%) scale(0.95); z-index: -1; }
+.pwin:nth-child(3) { transform: translate(9%, -7.2%) scale(0.9); z-index: -2; }
+.pwin:nth-child(4) { transform: translate(13.5%, -10.8%) scale(0.85); z-index: -3; }
+.pwin:nth-child(n + 5) { transform: translate(18%, -14.4%) scale(0.8); z-index: -4; }
+
+.pwin .pwin-frame {
+    transition: transform 0.3s var(--p-ease);
+}
+
+/* Windows behind fade back with a shade over them, so only the front reads */
+.pwin-shade {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: var(--bg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.42s var(--p-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .pstack:hover .pwin.is-front .pwin-frame {
+        transform: translateY(-2px);
+    }
+}
+
+.pstack:active .pwin.is-front .pwin-frame {
+    transform: scale(0.97);
+    transition-duration: 0.1s;
+}
+
+.pstack.is-dragging .pwin.is-front,
+.pstack.is-dragging .pwin.is-front .pwin-frame {
+    transition: none;
+}
+
+.pshow-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.pnav-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.1s var(--p-ease), border-color 0.3s var(--p-ease);
+}
+
+.pnav-btn:active {
+    transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .pnav-btn:hover {
+        border-color: var(--text);
+    }
+}
+
+:root[dir="rtl"] .pnav-btn i {
+    transform: scaleX(-1);
+}
+
+.pshow-count {
+    min-width: 64px;
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.pshow-count span {
+    color: var(--text);
+}
+
+/* ---------------------------------------------------------------- caption */
+
+.pshow-caps {
+    display: grid;
+    gap: 32px;
+    min-width: 0;
+}
+
+/* With the script: every caption sits in one cell, only the front one shows */
+.pshow.is-ready .pshow-caps {
+    gap: 0;
+}
+
+.pshow.is-ready .pcap {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(var(--from, 12px));
+    transition: opacity 0.3s var(--p-ease), transform 0.3s var(--p-ease), visibility 0s linear 0.3s;
+}
+
+.pshow.is-ready .pcap.is-front {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.3s var(--p-ease) 0.06s, transform 0.3s var(--p-ease) 0.06s, visibility 0s;
+}
+
+.pcap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.pcap-kind {
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.pcap-name {
+    margin-top: -4px;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.pcap-line {
+    max-width: 46ch;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+    text-wrap: pretty;
+}
+
+.pcap-outcome {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    color: var(--text-2);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.pcap-outcome i {
+    flex: none;
+    margin-top: 2px;
+    color: var(--accent-text);
+    font-size: 16px;
+}
+
+.pchips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pchips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-2);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.pchips img,
+.pchips .logo {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+}
+
+.pchips .logo-wide {
+    width: auto;
+    height: 10px;
+}
+
+.pcap-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.pbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: transform 0.1s var(--p-ease), border-color 0.3s var(--p-ease);
+}
+
+.pbtn i {
+    font-size: 14px;
+}
+
+.pbtn:active {
+    transform: scale(0.97);
+}
+
+.pbtn--solid {
+    border-color: transparent;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .pbtn:not(.pbtn--solid):hover {
+        border-color: var(--text);
+    }
+}
+
+/* ---------------------------------------------------------------- jump list */
+
+.pshow-picks ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ppick {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.1s var(--p-ease), border-color 0.3s var(--p-ease), color 0.3s var(--p-ease), background-color 0.3s var(--p-ease);
+}
+
+.ppick-n {
+    color: var(--faint);
+    font-family: var(--mono);
+    font-size: 10.5px;
+}
+
+.ppick:active {
+    transform: scale(0.97);
+}
+
+.ppick[aria-current="true"] {
+    border-color: var(--text);
+    background: var(--surface);
+    color: var(--text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .ppick:hover {
+        border-color: var(--line-strong);
+        color: var(--text);
+    }
+}
+
+/* Phones: the jump list sits right under the stack, the caption after it */
+@media (max-width: 759px) {
+    .pshow-picks {
+        order: 1;
+    }
+
+    .pshow-caps {
+        order: 2;
+    }
+}
+
+@media (min-width: 760px) {
+    .pshow {
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        column-gap: 36px;
+        row-gap: 28px;
+        align-items: center;
+    }
+
+    .pshow-picks {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ---------------------------------------------------------------- case studies */
+
+.cs-window {
+    aspect-ratio: 16 / 10.8;
+}
+
+.cs-window .pwin-frame {
+    border-radius: 14px;
+}
+
+.cs-window .term {
+    font-size: clamp(10px, 2.4vw, 15px);
+}
+
+.cs-gallery--one {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.cs-next {
+    color: var(--faint);
+    font-size: 14.5px;
+}
+
+.cs-up-next {
+    display: grid;
+    gap: 2px;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    transition: transform 0.3s var(--p-ease), border-color 0.3s var(--p-ease);
+}
+
+.cs-up-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.cs-up-name i {
+    font-size: 16px;
+    transition: transform 0.3s var(--p-ease);
+}
+
+.cs-up-kind {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.cs-up-next:active {
+    transform: scale(0.97);
+    transition-duration: 0.1s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .cs-up-next:hover {
+        transform: translateY(-2px);
+        border-color: var(--line-strong);
+    }
+
+    .cs-up-next:hover .cs-up-name i {
+        transform: translateX(3px);
+    }
+}
+
+:root[dir="rtl"] .cs-up-name i {
+    transform: scaleX(-1);
+}
+
+/* ---------------------------------------------------------------- reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .rise {
+        animation: none;
+    }
+
+    .pwin,
+    .pwin .pwin-frame,
+    .pwin-shade,
+    .pshow.is-ready .pcap,
+    .pshow.is-ready .pcap.is-front,
+    .pnav-btn,
+    .ppick,
+    .pbtn,
+    .cs-up-next,
+    .cs-up-name i {
+        transition: none !important;
+    }
+
+    .pstack:active .pwin.is-front .pwin-frame,
+    .pnav-btn:active,
+    .ppick:active,
+    .pbtn:active,
+    .cs-up-next:active {
+        transform: none;
+    }
+}
