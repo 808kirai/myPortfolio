@@ -88,7 +88,7 @@
         <!-- ABOUT -->
         <section class="about" aria-labelledby="about-title">
             <div class="profile">
-                <img class="avatar" src="https://github.com/808kirai.png?size=256" alt="Rooney James" width="128" height="128" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'avatar avatar--initial',textContent:'RJ'}))">
+                <img class="avatar" src="https://github.com/808kirai.png?size=256" alt="Rooney James" width="128" height="128">
                 <div class="profile-text">
                     <p class="name">Rooney James</p>
                     <p class="tagline"><span data-i18n="tag1">AI/ML Engineering</span> <span aria-hidden="true">·</span> <span data-i18n="tag2">Backend Development</span> <span aria-hidden="true">·</span> <span data-i18n="tag3">Computer Vision</span></p>
@@ -103,10 +103,10 @@
             </div>
 
             <h1 id="about-title" class="about-title"><span data-i18n="heroLead">I Build, Test &amp;</span> <span class="accent" data-i18n="heroAccent">Ship.</span></h1>
-            <p class="about-text" data-i18n-html="heroText">I'm a software engineering student at Multimedia University. I build AI products end to end with <strong>large language models</strong>, <strong>computer vision</strong>, <strong>Python APIs</strong> and <strong>cloud deployment</strong>, from a study platform with real users to offline tools for search and rescue.</p>
+            <p class="about-text" data-i18n-html="heroText">I'm a software engineering student at Multimedia University. I build AI products end to end with <strong>large language models</strong>, <strong>computer vision</strong>, <strong>Python APIs</strong> and <strong>cloud deployment</strong>, from a live study platform to offline tools for search and rescue.</p>
 
             <div class="actions">
-                <a href="projects.html" class="btn btn-primary"><span data-i18n="btnWork">View Projects</span> <i class="ph ph-caret-right" aria-hidden="true"></i></a>
+                <a href="projects.html" class="btn btn-primary"><span data-i18n="btnWork">View Projects</span></a>
                 <a href="#contact" class="btn btn-ghost"><span data-i18n="btnContact">Contact Me</span></a>
             </div>
         </section>
@@ -115,18 +115,70 @@
         <section id="projects" aria-labelledby="projects-title">
             <div class="section-head">
                 <h2 id="projects-title" class="section-title" data-i18n="featTitle">Things I've Built</h2>
-                <a href="projects.html" class="more-link"><span data-i18n="viewAll">View All</span> <i class="ph ph-caret-right" aria-hidden="true"></i></a>
+                <a href="projects.html" class="more-link"><span data-i18n="viewAll">View All</span></a>
             </div>
 
             <div class="showcase" data-showcase>
                 <div class="show-tabs" role="tablist" aria-label="Projects">
-                    <button type="button" class="show-tab" role="tab" id="tab-rahah" aria-controls="slide-rahah" aria-selected="true">Rahah<span class="show-bar"></span></button>
-                    <button type="button" class="show-tab" role="tab" id="tab-amani" aria-controls="slide-amani" aria-selected="false" tabindex="-1">AmaniHaven<span class="show-bar"></span></button>
-                    <button type="button" class="show-tab" role="tab" id="tab-gemma" aria-controls="slide-gemma" aria-selected="false" tabindex="-1">GemmaSight<span class="show-bar"></span></button>
+                    <button type="button" class="show-tab" role="tab" id="tab-docket" aria-controls="slide-docket" aria-selected="true">Docket<span class="show-bar"></span></button>
+                    <button type="button" class="show-tab" role="tab" id="tab-rahah" aria-controls="slide-rahah" aria-selected="false" tabindex="-1">Rahah<span class="show-bar"></span></button>
                     <button type="button" class="show-tab" role="tab" id="tab-neuse" aria-controls="slide-neuse" aria-selected="false" tabindex="-1">NeuSE<span class="show-bar"></span></button>
+                    <button type="button" class="show-tab" role="tab" id="tab-sync" aria-controls="slide-sync" aria-selected="false" tabindex="-1">sync<span class="show-bar"></span></button>
                 </div>
 
                 <div class="show-track" data-track>
+
+                    <!-- Docket -->
+                    <article class="show-slide" role="tabpanel" id="slide-docket" aria-labelledby="tab-docket">
+                        <div class="stage-fit" data-demo="docket" data-w="720" data-h="420" data-cw="358" data-ch="460" data-below="560">
+                            <div class="ss-stage dk" aria-hidden="true">
+                                <div class="ss-window dk-win">
+                                    <div class="ss-window__bar">
+                                        <span class="ss-window__lights"><i></i><i></i><i></i></span>
+                                        <span class="ss-window__url">docket-puce-three.vercel.app</span>
+                                    </div>
+                                    <div class="ss-window__body">
+                                        <div class="dk-top">
+                                            <b>Withheld funds complaints</b>
+                                            <span class="dk-lang"><span data-on>English</span><span>Kiswahili</span></span>
+                                            <span class="dk-staff">Staff sign-in</span>
+                                        </div>
+                                        <p class="dk-note">Synthetic data only. Every name, case and amount here is made up.</p>
+                                        <div class="dk-main">
+                                            <div class="dk-hero">
+                                                <p class="dk-h">Report an advocate who is holding your money</p>
+                                                <p class="dk-sub">File a complaint, show where the money went, and follow each step until it is resolved.</p>
+                                                <div class="dk-btns"><span class="dk-solid">Make a complaint</span><span class="dk-line">Check your case</span></div>
+                                            </div>
+                                            <div class="dk-card">
+                                                <p class="dk-card-t">How a complaint moves</p>
+                                                <ol class="dk-steps">
+                                                    <li data-step data-on><i>1</i><div><b>You file it</b><span>Answer a few questions in English or Kiswahili. You get a file number and a PIN.</span></div></li>
+                                                    <li data-step data-on><i>2</i><div><b>The advocate answers</b><span>They accept or dispute each payment you list, and give reasons.</span></div></li>
+                                                    <li data-step data-on><i>3</i><div><b>An officer reviews</b><span>A Commission officer checks the money trail and decides the next step.</span></div></li>
+                                                    <li data-step data-on><i>4</i><div><b>Order or settlement</b><span>Money the advocate accepts can be ordered returned, or both sides can agree on instalments.</span></div></li>
+                                                    <li data-step data-on><i>5</i><div><b>You follow it</b><span>Check your case any time on the web, by USSD or by SMS.</span></div></li>
+                                                </ol>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="show-body">
+                            <div class="show-head">
+                                <h3 class="show-title">Docket</h3>
+                                <span class="show-kind" data-i18n="kind2">Complaint case management</span>
+                            </div>
+                            <p class="show-text" data-i18n="p2Text">Takes a withheld-funds complaint from an English or Kiswahili chat to an order two officers approve, then tracks repayment. Built for the Advocates Complaints Commission.</p>
+                            <div class="show-stack"><ul class="techs"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt="" loading="lazy"><span>TypeScript</span></li><li><img class="logo-mono" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nextjs/nextjs-original.svg" alt="" loading="lazy"><span>Next.js</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="" loading="lazy"><span>FastAPI</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" loading="lazy"><span>PostgreSQL</span></li><li class="techs-note"><span data-i18n="p2Note">Live demo</span></li></ul></div>
+                            <div class="show-links">
+                                <a class="caps-link" href="docket.html"><span data-i18n="caseStudy">Case study</span></a>
+                                <a class="caps-link" href="https://docket-puce-three.vercel.app" target="_blank" rel="noopener noreferrer"><span data-i18n="tryDemo">Try the demo</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+                                <a class="caps-link" href="https://github.com/808kirai/docket" target="_blank" rel="noopener noreferrer"><span data-i18n="viewCode">View code</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </article>
 
                     <!-- Rahah -->
                     <article class="show-slide" role="tabpanel" id="slide-rahah" aria-labelledby="tab-rahah">
@@ -196,117 +248,8 @@
                             <p class="show-text" data-i18n="p1Text">A study platform for students. It answers from their own notes with page citations, marks homework from a photo and takes M-Pesa payments.</p>
                             <div class="show-stack"><ul class="techs"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" loading="lazy"><span>Python</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="" loading="lazy"><span>FastAPI</span></li><li><i class="logo" style="--src: url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/claude.svg); --c: #d97757" aria-hidden="true"></i><span>Claude API</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/sqlite/sqlite-original.svg" alt="" loading="lazy"><span>SQLite</span></li><li><img src="assets/logos/paystack.png" alt="" loading="lazy"><span>Paystack</span></li><li><img class="logo-wide" src="assets/logos/mpesa.svg" alt="" loading="lazy"><span>M-Pesa</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytest/pytest-original.svg" alt="" loading="lazy"><span>pytest</span></li><li class="techs-note"><span data-i18n="p1Note">Live</span></li></ul></div>
                             <div class="show-links">
-                                <a class="caps-link" href="rahah.html"><span data-i18n="caseStudy">Case study</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+                                <a class="caps-link" href="rahah.html"><span data-i18n="caseStudy">Case study</span></a>
                                 <a class="caps-link" href="https://rahah.onrender.com" target="_blank" rel="noopener noreferrer"><span data-i18n="visitSite">Visit site</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- AmaniHaven -->
-                    <article class="show-slide" role="tabpanel" id="slide-amani" aria-labelledby="tab-amani">
-                        <div class="stage-fit" data-demo="amani" data-w="720" data-h="420" data-cw="358" data-ch="460" data-below="560">
-                            <div class="ss-stage am" aria-hidden="true">
-                                <div class="ss-window am-win">
-                                    <div class="ss-window__bar">
-                                        <span class="ss-window__lights"><i></i><i></i><i></i></span>
-                                        <span class="ss-window__url">amanihaven.onrender.com/demo</span>
-                                    </div>
-                                    <div class="ss-window__body">
-                                        <div class="am-brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f6f5c"/><path d="M16 24s-7-4.3-7-9.4A3.9 3.9 0 0 1 16 12a3.9 3.9 0 0 1 7 2.6C23 19.7 16 24 16 24z" fill="#fff"/></svg>AmaniHaven</div>
-                                        <div class="am-cols">
-                                            <div>
-                                                <p class="am-label">Their phone</p>
-                                                <div class="am-phone">
-                                                    <div class="am-screen">
-                                                        <div class="am-status"><span>Safaricom</span><span>2:52 PM</span></div>
-                                                        <div class="am-tabs"><span>Dial</span><span data-active>Messages</span></div>
-                                                        <div class="am-code">88333</div>
-                                                        <div class="am-thread">
-                                                            <span class="am-msg" data-me data-on>I am so stressed about exams<small>2:52 PM</small></span>
-                                                            <span class="am-msg" data-on>Thank you for sharing. Stress shrinks when you break it down. Write the 3 things worrying you most, then one small action for each.<small>2:52 PM</small></span>
-                                                            <span class="am-msg" data-me data-on>CALL<small>2:52 PM</small></span>
-                                                            <span class="am-msg" data-on>Thank you. A counselor will call you on this number as soon as one is free.<small>2:52 PM</small></span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="am-side">
-                                                <p class="am-label">What the counselor sees</p>
-                                                <div class="am-board" data-case>
-                                                    <div class="am-empty"><b>No case yet.</b><p>Most messages get an instant self-help reply and never need a counselor. A case opens here when someone is at risk or asks for a call.</p></div>
-                                                    <div class="am-case">
-                                                        <div class="am-case-top"><b>Needs a check-in</b><span>Case 1 · opened 2:52 PM</span></div>
-                                                        <p class="am-case-meta">Waiting for someone · via SMS · English · +25479****217</p>
-                                                        <p class="am-case-ask">Asked for a counselor to call</p>
-                                                        <div class="am-flags"><span>On-call counselor paged by SMS</span><span>Would like a phone call</span></div>
-                                                        <div class="am-log"><span>I am so stressed about exams</span><span>Thank you for sharing. Stress shrinks when you break it down.</span><span>CALL</span></div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="am-board am-sat" data-case>
-                                    <div class="am-case">
-                                        <div class="am-case-top"><b>Needs a check-in</b><span>Case 1 · 2:52 PM</span></div>
-                                        <p class="am-case-ask">Asked for a counselor to call</p>
-                                        <div class="am-flags"><span>On-call counselor paged by SMS</span><span>Would like a phone call</span></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="show-body">
-                            <div class="show-head">
-                                <h3 class="show-title">AmaniHaven</h3>
-                                <span class="show-kind" data-i18n="kind2">Mental health support over SMS</span>
-                            </div>
-                            <p class="show-text" data-i18n="p2Text">Free mental health support over SMS and USSD, so it works on any phone, in English or Kiswahili. Messages that show signs of crisis go to a human counselor. Phone numbers are encrypted and deleted after 30 days.</p>
-                            <div class="show-stack"><ul class="techs"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" loading="lazy"><span>Python</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="" loading="lazy"><span>FastAPI</span></li><li><i class="logo" style="--src: url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/claude.svg); --c: #d97757" aria-hidden="true"></i><span>Claude API</span></li><li><i class="logo" style="--src: url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/pydantic.svg); --c: #e92063" aria-hidden="true"></i><span>Pydantic</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/sqlite/sqlite-original.svg" alt="" loading="lazy"><span>SQLite</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="" loading="lazy"><span>Docker</span></li><li><img src="assets/logos/africastalking.png" alt="" loading="lazy"><span>Africa's Talking</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytest/pytest-original.svg" alt="" loading="lazy"><span>pytest</span></li><li class="techs-note"><span data-i18n="p2Note">Live demo</span></li></ul></div>
-                            <div class="show-links">
-                                <a class="caps-link" href="amanihaven.html"><span data-i18n="caseStudy">Case study</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-                                <a class="caps-link" href="https://amanihaven.onrender.com/demo" target="_blank" rel="noopener noreferrer"><span data-i18n="tryDemo">Try the demo</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- GemmaSight -->
-                    <article class="show-slide" role="tabpanel" id="slide-gemma" aria-labelledby="tab-gemma">
-                        <div class="stage-fit" data-demo="gemma" data-w="720" data-h="420" data-cw="358" data-ch="460" data-below="560">
-                            <div class="ss-stage gs" aria-hidden="true">
-                                <div class="phone-src gs-phone" data-width="250" data-cwidth="270">
-                                    <div class="gs-app">
-                                        <div class="gs-preview"><span class="gs-busy"></span></div>
-                                        <div class="gs-status">
-                                            <span data-k="ready">Ready</span>
-                                            <span data-k="looking">Looking.</span>
-                                            <span data-k="result" data-on data-stream>Paracetamol, 500 milligrams. Use by March 2027.</span>
-                                        </div>
-                                        <div class="gs-modes">
-                                            <span class="gs-mode gs-mode--read" data-active><b>Read</b><small>labels, signs, money</small><span class="touch"></span></span>
-                                            <span class="gs-mode"><b>Describe</b><small>what is ahead</small></span>
-                                            <span class="gs-mode"><b>Find</b><small>tap again to stop</small></span>
-                                            <span class="gs-mode"><b>Ask</b><small>speak a question</small></span>
-                                        </div>
-                                        <div class="gs-tools"><span>Repeat</span><span>Clock</span><span>English</span></div>
-                                    </div>
-                                </div>
-                                <div class="gs-voice">
-                                    <div class="gs-voice-head"><span class="gs-wave"><i></i><i></i><i></i><i></i><i></i></span>Spoken aloud</div>
-                                    <p class="gs-said" data-stream>Paracetamol, 500 milligrams. Use by March 2027.</p>
-                                    <p class="gs-lang">English <span aria-hidden="true">·</span> <b>Kiswahili</b> in one tap</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="show-body">
-                            <div class="show-head">
-                                <h3 class="show-title">GemmaSight</h3>
-                                <span class="show-kind" data-i18n="kind3">Vision assistant on Gemma 4</span>
-                            </div>
-                            <p class="show-text" data-i18n="p3Text">A camera assistant for blind and low-vision people, built on Gemma 4. It reads labels and medicine aloud and guides you to lost objects. It placed 2nd at an MLH hackathon with me as lead coder, and 15 blindfolded testers passed 17 of 21 scenarios.</p>
-                            <div class="show-stack"><ul class="techs"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" loading="lazy"><span>Python</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/fastapi/fastapi-original.svg" alt="" loading="lazy"><span>FastAPI</span></li><li><img src="assets/logos/gemma.png" alt="" loading="lazy"><span>Gemma 4</span></li><li><i class="logo" style="--src: url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/googlegemini.svg); --c: #8e75b2" aria-hidden="true"></i><span>Gemini API</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/docker/docker-original.svg" alt="" loading="lazy"><span>Docker</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytest/pytest-original.svg" alt="" loading="lazy"><span>pytest</span></li><li class="techs-note"><span data-i18n="p3Note">MLH 2nd place</span></li></ul></div>
-                            <div class="show-links">
-                                <a class="caps-link" href="gemmasight.html"><span data-i18n="caseStudy">Case study</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-                                <a class="caps-link" href="https://github.com/808kirai/GemmaSight" target="_blank" rel="noopener noreferrer"><span data-i18n="viewCode">View code</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
                             </div>
                         </div>
                     </article>
@@ -359,8 +302,44 @@
                             <p class="show-text" data-i18n="p4Text">An offline thermal-imaging prototype for search and rescue, entered in the Huawei ICT Competition 2026–27. It finds people in thermal drone footage on the unit itself and sends sightings to a command center whenever a link is up.</p>
                             <div class="show-stack"><ul class="techs"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" loading="lazy"><span>Python</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/opencv/opencv-original.svg" alt="" loading="lazy"><span>OpenCV</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/numpy/numpy-original.svg" alt="" loading="lazy"><span>NumPy</span></li><li><img src="assets/logos/mindspore.png" alt="" loading="lazy"><span>MindSpore</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/sqlite/sqlite-original.svg" alt="" loading="lazy"><span>SQLite</span></li><li><img class="logo-mono" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/flask/flask-original.svg" alt="" loading="lazy"><span>Flask</span></li><li><i class="logo" style="--src: url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/leaflet.svg); --c: #199900" aria-hidden="true"></i><span>Leaflet</span></li><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pytest/pytest-original.svg" alt="" loading="lazy"><span>pytest</span></li><li class="techs-note"><span data-i18n="p4Note">Huawei ICT Competition</span></li></ul></div>
                             <div class="show-links">
-                                <a class="caps-link" href="neuse.html"><span data-i18n="caseStudy">Case study</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+                                <a class="caps-link" href="neuse.html"><span data-i18n="caseStudy">Case study</span></a>
                                 <a class="caps-link" href="https://github.com/808kirai/NeuSE" target="_blank" rel="noopener noreferrer"><span data-i18n="viewCode">View code</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- sync -->
+                    <article class="show-slide" role="tabpanel" id="slide-sync" aria-labelledby="tab-sync">
+                        <div class="stage-fit" data-demo="sync" data-w="720" data-h="420" data-cw="358" data-ch="460" data-below="560">
+                            <div class="ss-stage sy" aria-hidden="true">
+                                <div class="ss-window sy-win">
+                                    <div class="ss-window__bar">
+                                        <span class="ss-window__lights"><i></i><i></i><i></i></span>
+                                        <span class="ss-window__url">sync, agent.py</span>
+                                    </div>
+                                    <div class="ss-window__body">
+                                        <div class="sy-term">
+                                            <p data-line data-on><span class="sy-dim">$</span> python agent.py</p>
+                                            <p data-line data-on><span class="sy-dim">›</span> measure_repos</p>
+                                            <p data-line data-on><span class="sy-dim">›</span> read resume.md, README.md, portfolio</p>
+                                            <p data-line data-on><span class="sy-dim">›</span> out/report.md <span class="sy-dim">claimed vs measured</span></p>
+                                            <p data-line data-on><span class="sy-ok">✓</span> patches ready</p>
+                                            <p data-line data-on><span class="sy-ask">?</span> apply to resume.md <span class="sy-dim">[y/N]</span><span class="sy-caret"></span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="show-body">
+                            <div class="show-head">
+                                <h3 class="show-title">sync</h3>
+                                <span class="show-kind" data-i18n="kind3">AI agent</span>
+                            </div>
+                            <p class="show-text" data-i18n="p3Text">An agent that checks every claim on my resume, GitHub profile and portfolio against what my repos contain, and drafts fixes for me to approve.</p>
+                            <div class="show-stack"><ul class="techs"><li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" loading="lazy"><span>Python</span></li><li><i class="logo" style="--src: url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/claude.svg); --c: #d97757" aria-hidden="true"></i><span>Claude API</span></li><li class="techs-note"><span data-i18n="p3Note">Built on Claude</span></li></ul></div>
+                            <div class="show-links">
+                                <a class="caps-link" href="sync.html"><span data-i18n="caseStudy">Case study</span></a>
+                                <a class="caps-link" href="https://github.com/808kirai/sync" target="_blank" rel="noopener noreferrer"><span data-i18n="viewCode">View code</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
                             </div>
                         </div>
                     </article>
@@ -372,7 +351,7 @@
         <section id="experience" aria-labelledby="exp-title">
             <div class="section-head">
                 <h2 id="exp-title" class="section-title" data-i18n="expTitle">Experience</h2>
-                <a href="experience.html" class="more-link"><span data-i18n="viewDetails">View Details</span> <i class="ph ph-caret-right" aria-hidden="true"></i></a>
+                <a href="experience.html" class="more-link"><span data-i18n="viewDetails">View Details</span></a>
             </div>
             <ol class="xp">
                 <li class="xp-item">
@@ -380,7 +359,7 @@
                     <div>
                         <h3 class="xp-role" data-i18n="x1Role">Lead Coder, GemmaSight</h3>
                         <p class="xp-org">MLH Hackathon</p>
-                        <p class="xp-meta" data-i18n="x1Meta">2nd place · Vision assistant on Gemma 4</p>
+                        <p class="xp-meta" data-i18n="x1Meta">2nd place, Vision assistant on Gemma 4</p>
                     </div>
                 </li>
                 <li class="xp-item">
@@ -388,7 +367,7 @@
                     <div>
                         <h3 class="xp-role" data-i18n="x2Role">Developer, NeuSE</h3>
                         <p class="xp-org">Huawei ICT Competition</p>
-                        <p class="xp-meta" data-i18n="x2Meta">Innovation Track · Prototype</p>
+                        <p class="xp-meta" data-i18n="x2Meta">Innovation Track, Prototype</p>
                     </div>
                 </li>
                 <li class="xp-item">
@@ -396,7 +375,7 @@
                     <div>
                         <h3 class="xp-role" data-i18n="x3Role">Architecture and tooling</h3>
                         <p class="xp-org">Google Developer Groups Hackathon</p>
-                        <p class="xp-meta" data-i18n="x3Meta">4th place · AI study tool for students</p>
+                        <p class="xp-meta" data-i18n="x3Meta">4th place, AI study tool for students</p>
                     </div>
                 </li>
             </ol>
@@ -409,7 +388,7 @@
             <div class="member">
                 <div class="member-text">
                     <h3 class="member-name">NVIDIA Developer Program</h3>
-                    <p class="caps" data-i18n="memRole">Member · Since April 2026</p>
+                    <p class="caps" data-i18n="memRole">Member since April 2026</p>
                     <p class="member-desc" data-i18n="memDesc">Access to NVIDIA's SDKs, training and developer tools for AI and accelerated computing.</p>
                     <a class="caps-link" href="https://developer.nvidia.com/" target="_blank" rel="noopener noreferrer"><span>developer.nvidia.com</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
                 </div>
@@ -432,7 +411,7 @@
                 </div>
                 <div class="comm-links">
                     <a href="community.html#photos" class="more-link" data-i18n="eventPhotos">Event Photos</a>
-                    <a href="community.html" class="more-link"><span data-i18n="explore">Explore</span> <i class="ph ph-caret-right" aria-hidden="true"></i></a>
+                    <a href="community.html" class="more-link"><span data-i18n="explore">Explore</span></a>
                 </div>
             </div>
         </section>
@@ -441,7 +420,7 @@
         <section aria-labelledby="tech-title">
             <div class="section-head">
                 <h2 id="tech-title" class="section-title" data-i18n="techTitle">My Toolkit</h2>
-                <a href="tech-stack.html" class="more-link"><span data-i18n="viewAll">View All</span> <i class="ph ph-caret-right" aria-hidden="true"></i></a>
+                <a href="tech-stack.html" class="more-link"><span data-i18n="viewAll">View All</span></a>
             </div>
             <div class="marquee" aria-label="Technologies I use">
                 <ul class="marquee-row" data-marquee>
@@ -475,7 +454,7 @@
         <section id="certifications" aria-labelledby="cert-title">
             <div class="section-head">
                 <h2 id="cert-title" class="section-title" data-i18n="certTitle">Courses &amp; Certificates</h2>
-                <a href="certifications.html" class="more-link"><span data-i18n="viewAll">View All</span> <i class="ph ph-caret-right" aria-hidden="true"></i></a>
+                <a href="certifications.html" class="more-link"><span data-i18n="viewAll">View All</span></a>
             </div>
             <div class="certs">
                 <ol class="cert-list">
@@ -493,7 +472,7 @@
                         <button type="button" class="thumb" data-full="assets/certificates/aws-ai-practitioner-challenge.jpg" data-alt="Udacity AWS AI Practitioner Challenge certificate" aria-label="View certificate" data-i18n-label="viewCert"><img src="assets/certificates/aws-ai-practitioner-challenge-thumb.jpg" alt="" width="240" height="185" loading="lazy"></button>
                         <div class="cert-body">
                             <h3 class="cert-name">AWS AI Practitioner Challenge</h3>
-                            <p class="cert-issuer">Udacity · Accenture</p>
+                            <p class="cert-issuer">Udacity and Accenture</p>
                             <a class="caps-link" href="https://www.udacity.com/certificate/e/c61d9870-34a5-11f1-98d3-f31c3e892518" target="_blank" rel="noopener noreferrer"><span data-i18n="viewCred">View credential</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
                         </div>
                     </li>
@@ -502,7 +481,7 @@
                         <button type="button" class="thumb" data-full="assets/certificates/hacktoberfest-2026-hack-day-nairobi.jpg" data-alt="Hacktoberfest Hack Day Nairobi certificate of attendance" aria-label="View certificate" data-i18n-label="viewCert"><img src="assets/certificates/hacktoberfest-2026-hack-day-nairobi-thumb.jpg" alt="" width="240" height="170" loading="lazy"></button>
                         <div class="cert-body">
                             <h3 class="cert-name">Hacktoberfest Hack Day Nairobi × B54</h3>
-                            <p class="cert-issuer" data-i18n="certAttend">MLH × DEV · Certificate of attendance</p>
+                            <p class="cert-issuer" data-i18n="certAttend">MLH × DEV, Certificate of attendance</p>
                         </div>
                     </li>
                 </ol>
@@ -523,7 +502,7 @@
                     <p class="xp-date">Nov 2026</p>
                     <div>
                         <h3 class="xp-role">CS50's Introduction to AI with Python</h3>
-                        <p class="xp-org">Harvard · edX</p>
+                        <p class="xp-org">Harvard, edX</p>
                     </div>
                 </div>
             </div>
@@ -566,9 +545,9 @@
             <div class="contact">
                 <p class="contact-text" data-i18n="contactText">I'm open to projects and collaborations in AI and backend development. Whether you're building something new or improving a product that already exists, I'd like to hear about it.</p>
                 <ul class="contact-cards">
-                    <li><a class="contact-card" href="mailto:runiejames@gmail.com"><span class="contact-icon"><i class="ph ph-envelope-simple" aria-hidden="true"></i></span><span><span class="caps" data-i18n="email">Email</span><span class="contact-value">runiejames@gmail.com</span></span><i class="ph ph-caret-right contact-arrow" aria-hidden="true"></i></a></li>
-                    <li><a class="contact-card" href="https://wa.me/254740060124?text=Hi%20Rooney" target="_blank" rel="noopener noreferrer"><span class="contact-icon"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i></span><span><span class="caps">WhatsApp</span><span class="contact-value" dir="ltr">+254 740 060 124</span></span><i class="ph ph-caret-right contact-arrow" aria-hidden="true"></i></a></li>
-                    <li><a class="contact-card" href="https://www.linkedin.com/in/808kirai" target="_blank" rel="noopener noreferrer"><span class="contact-icon"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></span><span><span class="caps">LinkedIn</span><span class="contact-value">808kirai</span></span><i class="ph ph-caret-right contact-arrow" aria-hidden="true"></i></a></li>
+                    <li><a class="contact-card" href="mailto:runiejames@gmail.com"><span class="contact-icon"><i class="ph ph-envelope-simple" aria-hidden="true"></i></span><span><span class="caps" data-i18n="email">Email</span><span class="contact-value">runiejames@gmail.com</span></span></a></li>
+                    <li><a class="contact-card" href="https://wa.me/254740060124?text=Hi%20Rooney" target="_blank" rel="noopener noreferrer"><span class="contact-icon"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i></span><span><span class="caps">WhatsApp</span><span class="contact-value" dir="ltr">+254 740 060 124</span></span></a></li>
+                    <li><a class="contact-card" href="https://www.linkedin.com/in/808kirai" target="_blank" rel="noopener noreferrer"><span class="contact-icon"><i class="ph ph-linkedin-logo" aria-hidden="true"></i></span><span><span class="caps">LinkedIn</span><span class="contact-value">808kirai</span></span></a></li>
                 </ul>
             </div>
         </section>
